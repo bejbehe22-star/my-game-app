@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <title>Mera Professional Game App</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #2c3e50; color: white; padding-top: 40px; }
+        
+        /* گیم کے مین بٹنز */
+        .btn { background-color: #3498db; color: white; border: none; padding: 15px 30px; font-size: 22px; margin: 10px; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        .btn:hover { background-color: #2980b9; transform: scale(1.05); }
+        
+        /* ری سیٹ بٹن کا ڈیزائن */
+        .reset-btn { background-color: #e74c3c; color: white; border: none; padding: 10px 20px; font-size: 16px; margin-top: 30px; cursor: pointer; border-radius: 5px; }
+        .reset-btn:hover { background-color: #c0392b; }
+
+        /* لائیو چوائس دکھانے کے خانوں کا ڈیزائن */
+        .match-box { display: flex; justify-content: center; gap: 40px; margin: 20px 0; font-size: 40px; }
+        .box { background-color: #34495e; padding: 15px; border-radius: 10px; min-width: 100px; }
+        .box-title { font-size: 14px; color: #bdc3c7; margin-bottom: 5px; }
+
+        #result { font-size: 26px; margin-top: 20px; font-weight: bold; color: #f1c40f; }
+        #score { font-size: 22px; margin-top: 10px; background-color: #16a085; display: inline-block; padding: 10px 20px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 ROCK, PAPER, SCISSORS 🎮</h1>
+    <p>Apna move select karein:</p>
+
+    <!-- گیم کے بٹنز -->
+    <button class="btn" onclick="playGame('Rock', '🪨')">🪨 Rock</button>
+    <button class="btn" onclick="playGame('Paper', '📄')">📄 Paper</button>
+    <button class="btn" onclick="playGame('Scissors', '✂️')">✂️ Scissors</button>
+
+    <!-- لائیو مقابلہ دیکھنے کی جگہ -->
+    <div class="match-box">
+        <div class="box"><div class="box-title">Aap</div><span id="user-emoji">❓</span></div>
+        <div class="box"><div class="box-title">Computer</div><span id="comp-emoji">❓</span></div>
+    </div>
+
+    <!-- رزلٹ اور اسکور -->
+    <div id="result">Match shuru karne ke liye button dabayein!</div>
+    <br>
+    <div id="score">Aap: 0 | Computer: 0</div>
+    <br>
+
+    <!-- ری سیٹ بٹن -->
+    <button class="reset-btn" onclick="resetGame()">🔄 Reset Score</button>
+
+    <script>
+        let userScore = 0;
+        let compScore = 0;
+
+        function playGame(userChoice, userEmoji) {
+            const choices = ['Rock', 'Paper', 'Scissors'];
+            const emojis = ['🪨', '📄', '✂️'];
+            
+            // کمپیوٹر کا رینڈم انتخاب
+            const randomIndex = Math.floor(Math.random() * 3);
+            const compChoice = choices[randomIndex];
+            const compEmoji = emojis[randomIndex];
+
+            // اسکرین پر لائیو ایموجیز دکھانا
+            document.getElementById("user-emoji").innerHTML = userEmoji;
+            document.getElementById("comp-emoji").innerHTML = compEmoji;
+            
+            let gameResult = "";
+
+            if (userChoice === compChoice) {
+                gameResult = "Match Draw! Dono ne " + userChoice + " chuna. 🤝";
+            } else if (
+                (userChoice === "Rock" && compChoice === "Scissors") ||
+                (userChoice === "Paper" && compChoice === "Rock") ||
+                (userChoice === "Scissors" && compChoice === "Paper")
+            ) {
+                gameResult = "Aap Jeet Gaye! 🎉";
+                userScore++;
+            } else {
+                gameResult = "Computer Jeet Gaya! 😢";
+                compScore++;
+            }
+
+            // اسکرین اپڈیٹ کرنا
+            document.getElementById("result").innerHTML = gameResult;
+            document.getElementById("score").innerHTML = "Aap: " + userScore + " | Computer: " + compScore;
+        }
+
+        // گیم ری سیٹ کرنے کا فنکشن
+        function resetGame() {
+            userScore = 0;
+            compScore = 0;
+            document.getElementById("user-emoji").innerHTML = "❓";
+            document.getElementById("comp-emoji").innerHTML = "❓";
+            document.getElementById("result").innerHTML = "Score reset ho gaya! Naya match shuru karein.";
+            document.getElementById("score").innerHTML = "Aap: 0 | Computer: 0";
+        }
+    </script>
+</body>
+</html>
